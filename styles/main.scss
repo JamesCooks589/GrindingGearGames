@@ -1,0 +1,428 @@
+@use 'tokens' as *;
+
+@font-face {
+  font-family: 'Grenze Gotisch';
+  src: url('/build/fonts/grenze-gotisch.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@each $weight in 400, 600 {
+  @font-face {
+    font-family: 'Grenze';
+    src: url('/build/fonts/grenze-#{$weight}.woff2') format('woff2');
+    font-weight: $weight;
+    font-display: swap;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: $iron;
+  color: $bone;
+  font: 400 1.25rem/1.5 $text;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+h1,
+h2 {
+  font-family: $display;
+  font-weight: 500;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(2.5rem, 5vw, 4.25rem);
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid $sun;
+  outline-offset: 4px;
+}
+
+.skip {
+  position: absolute;
+  z-index: 3;
+  left: 1rem;
+  top: -5rem;
+  padding: 0.5rem 1rem;
+  background: $sun;
+  color: $ink;
+
+  &:focus {
+    top: 1rem;
+  }
+}
+
+.notice {
+  padding: 0.4rem $gutter;
+  background: $sun;
+  color: $ink;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.5rem 0.8rem;
+  background: $sun;
+  color: $ink;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s;
+
+  &:hover {
+    background: $bone;
+  }
+}
+
+.masthead {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 2rem;
+  width: 100%;
+  padding: 1.25rem $gutter;
+
+  &__name {
+    font: 600 1.75rem/1.2 $display;
+    text-decoration: none;
+  }
+
+  nav {
+    display: flex;
+    gap: 1.75rem;
+
+    a {
+      padding: 0.35rem 0;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: max(36rem, calc(100svh - 2.25rem));
+  overflow: hidden;
+  // Shows while the gears load, or on its own without WebGL.
+  background: radial-gradient(circle at 80% 20%, #53646a, $iron 70%);
+
+  &__gears {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  // Keeps the text readable over the gears.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to top, $iron, transparent 45%),
+      linear-gradient(to bottom, rgba($iron, 0.75), transparent 9rem),
+      radial-gradient(ellipse 75% 95% at 8% 85%, rgba($iron, 0.95), transparent);
+    pointer-events: none;
+  }
+
+  &__text {
+    position: relative;
+    z-index: 1;
+    max-width: 48rem;
+    padding: 9rem $gutter clamp(2.5rem, 8vh, 5.5rem);
+
+    p {
+      max-width: 28rem;
+      margin: 1.25rem 0 2rem;
+      font-size: 1.5rem;
+      line-height: 1.35;
+    }
+  }
+
+  h1 {
+    font-size: clamp(3.75rem, 9vw, 8rem);
+    line-height: 0.82;
+  }
+}
+
+.games {
+  padding: clamp(4rem, 10vw, 8rem) $gutter;
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: 1.5rem;
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+  }
+}
+
+.game {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(26rem, 42vw, 36rem);
+  overflow: hidden;
+  background: $iron-raised;
+  text-decoration: none;
+
+  &__text {
+    position: relative;
+    display: grid;
+    gap: 0.6rem;
+    width: 100%;
+    padding: 7rem clamp(1.25rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 2.25rem);
+    background: linear-gradient(to top, $iron-raised 60%, transparent);
+  }
+
+  &__name {
+    font: 500 clamp(2.25rem, 4vw, 3.5rem)/1 $display;
+  }
+
+  &__about {
+    max-width: 26rem;
+    color: $mist;
+  }
+
+  &__link {
+    color: $sun;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+.web {
+  position: absolute;
+  top: -18%;
+  right: -14%;
+  width: min(100%, 38rem);
+  transition: transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  &__lines {
+    fill: none;
+    stroke: #56676c;
+    stroke-width: 1;
+  }
+
+  &__nodes {
+    fill: $iron-raised;
+    stroke: $mist;
+    stroke-width: 1.4;
+    transition: fill 0.4s;
+  }
+
+  .game:is(:hover, :focus-visible) & {
+    transform: rotate(30deg);
+  }
+
+  .game:is(:hover, :focus-visible) &__nodes {
+    fill: $sun;
+  }
+}
+
+// The page steps out of the machine and into the overcast light.
+.daylight {
+  padding: clamp(4rem, 10vw, 8rem) $gutter;
+  background: $daylight;
+  color: $ink;
+
+  :focus-visible {
+    outline-color: $ink;
+  }
+}
+
+.studio,
+.roles {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+}
+
+.studio__text {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 38rem;
+  font-size: 1.375rem;
+}
+
+.roles {
+  margin-top: clamp(4rem, 10vw, 8rem);
+  scroll-margin-top: 2rem;
+
+  &__intro p {
+    max-width: 24rem;
+    margin-top: 1.25rem;
+    color: $ink-soft;
+  }
+
+  &__list {
+    border-top: 2px solid $ink;
+  }
+
+  &__official {
+    grid-column: 2;
+    color: $ink-soft;
+  }
+}
+
+.role {
+  border-bottom: 1px solid $daylight-line;
+
+  summary {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1.1rem 0;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: '+';
+      width: 1.25rem;
+      font: 400 2rem/1 $text;
+      text-align: center;
+    }
+
+    &:hover .role__title {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.15em;
+    }
+  }
+
+  &[open] summary::after {
+    content: '−';
+  }
+
+  &__title {
+    flex: 1;
+    font: 600 clamp(1.625rem, 2.6vw, 2.125rem)/1.1 $text;
+  }
+
+  &__team {
+    color: $ink-soft;
+  }
+
+  &__body {
+    display: grid;
+    gap: 0.6rem;
+    max-width: 38rem;
+    padding-bottom: 1.75rem;
+
+    h3 {
+      margin-top: 0.75rem;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    ul {
+      padding-left: 1.25rem;
+    }
+
+    li + li {
+      margin-top: 0.3rem;
+    }
+  }
+}
+
+.footer {
+  display: grid;
+  gap: 1.5rem;
+  padding: clamp(3rem, 6vw, 5rem) $gutter;
+
+  &__line {
+    font: 500 2rem/1.1 $display;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+  }
+
+  &__small {
+    max-width: 44rem;
+    color: $mist;
+    font-size: 1.0625rem;
+  }
+}
+
+.error {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 1.25rem;
+  min-height: 80svh;
+  padding: 8rem $gutter 4rem;
+
+  h1 {
+    font-size: clamp(3rem, 8vw, 6rem);
+  }
+
+  pre {
+    max-width: 100%;
+    overflow: auto;
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: $wide) {
+  .studio,
+  .roles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .roles__official {
+    grid-column: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,9 @@
+<?php $this->headTitle('Something broke') ?>
+<section class="error">
+    <h1>Something broke</h1>
+    <p>The page couldn’t load. Try again in a minute.</p>
+    <a class="button" href="/">Go to the homepage</a>
+    <?php if (! empty($this->display_exceptions) && isset($this->exception)): ?>
+        <pre><?= $this->escapeHtml((string) $this->exception) ?></pre>
+    <?php endif ?>
+</section>

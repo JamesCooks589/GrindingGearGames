@@ -1,0 +1,89 @@
+<?php
+/**
+ * @var \Laminas\View\Renderer\PhpRenderer $this
+ * @var list<\Application\Entity\Job> $jobs
+ */
+?>
+<section class="hero">
+    <canvas class="hero__gears" data-gears aria-hidden="true"></canvas>
+    <div class="hero__text">
+        <h1>Grinding away since 2006</h1>
+        <p>The Auckland studio behind Path of Exile and Path of Exile&nbsp;2.</p>
+        <a class="button" href="#careers">See open roles</a>
+    </div>
+</section>
+
+<section class="games" id="games">
+    <h2>Two games, one Wraeclast</h2>
+    <div class="games__list">
+        <a class="game" href="https://www.pathofexile.com/">
+            <?= $this->passiveWeb([6, 12, 24, 48]) ?>
+
+            <span class="game__text">
+                <span class="game__name">Path of Exile</span>
+                <span class="game__about">A free online action RPG with visceral combat and a complex item economy.</span>
+                <span class="game__link">Visit pathofexile.com</span>
+            </span>
+        </a>
+        <a class="game" href="https://pathofexile2.com/">
+            <?= $this->passiveWeb([3, 9, 18, 36, 72], M_PI / 6) ?>
+
+            <span class="game__text">
+                <span class="game__name">Path of Exile 2</span>
+                <span class="game__about">The sequel, now in full release and free to play.</span>
+                <span class="game__link">Visit pathofexile2.com</span>
+            </span>
+        </a>
+    </div>
+</section>
+
+<div class="daylight">
+    <section class="studio" id="studio">
+        <h2>Made by people who play these games</h2>
+        <div class="studio__text">
+            <p>Grinding Gear Games was founded in Auckland in November 2006. The founders came from several countries,
+                with backgrounds from artificial intelligence and software security to industrial design and
+                professional tournament play.</p>
+            <p>As veterans of online role-playing games, they set out to make the action RPG they understood best.</p>
+        </div>
+    </section>
+
+    <section class="roles" id="careers">
+        <div class="roles__intro">
+            <h2>Open roles</h2>
+            <p>Development roles are full-time in Henderson, Auckland, with relocation and work visa help for the right
+                people.</p>
+        </div>
+        <?php if ($jobs === []): ?>
+            <p class="roles__empty">There are no open roles right now.</p>
+        <?php else: ?>
+            <div class="roles__list">
+                <?php foreach ($jobs as $job): ?>
+                    <details class="role" id="<?= $this->escapeHtmlAttr($job->getSlug()) ?>">
+                        <summary>
+                            <span class="role__title"><?= $this->escapeHtml($job->getTitle()) ?></span>
+                            <span class="role__team"><?= $this->escapeHtml($job->getTeam()) ?></span>
+                        </summary>
+                        <div class="role__body">
+                            <p><?= $this->escapeHtml($job->getSummary()) ?></p>
+                            <h3>What you’ll need</h3>
+                            <ul>
+                                <?php foreach ($job->getRequirements() as $requirement): ?>
+                                    <li><?= $this->escapeHtml($requirement) ?></li>
+                                <?php endforeach ?>
+                            </ul>
+                            <?php if ($job->getBonuses() !== []): ?>
+                                <h3>Nice to have</h3>
+                                <p><?= $this->escapeHtml(implode(', ', $job->getBonuses())) ?></p>
+                            <?php endif ?>
+                        </div>
+                    </details>
+                <?php endforeach ?>
+            </div>
+        <?php endif ?>
+        <p class="roles__official">
+            Sample listings, December 2026. To apply, use the
+            <a href="https://www.grindinggear.com/?page=careers">official careers page</a>.
+        </p>
+    </section>
+</div>

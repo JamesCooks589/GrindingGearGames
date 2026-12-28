@@ -1,0 +1,35 @@
+services:
+  web:
+    build: { context: ., target: web }
+    ports: ["8080:80"]
+    depends_on:
+      app: { condition: service_started }
+
+  app:
+    build: { context: ., target: app }
+    environment:
+      DB_HOST: db
+      APP_DEBUG: "1"
+    # PHP and template edits show up on refresh, with no rebuild.
+    volumes:
+      - ./module:/app/module:ro
+      - ./config:/app/config:ro
+    depends_on:
+      db: { condition: service_healthy }
+
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: studio
+      MYSQL_USER: studio
+      MYSQL_PASSWORD: studio
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes: ["db:/var/lib/mysql"]
+    healthcheck:
+      # Over TCP, so it only passes once first-time setup has finished.
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u studio -pstudio --silent"]
+      interval: 3s
+      retries: 40
+
+volumes:
+  db:

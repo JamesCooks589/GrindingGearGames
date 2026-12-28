@@ -1,0 +1,49 @@
+<?php
+/** @var \Laminas\View\Renderer\PhpRenderer $this */
+$this->headTitle('Grinding Gear Games')->setSeparator(' · ');
+?>
+<?= $this->doctype() ?>
+
+<html lang="en-NZ">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#11181a">
+    <meta name="description" content="An unofficial concept for the Grinding Gear Games studio site, by James Cooks.">
+    <?= $this->headTitle() ?>
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="/build/fonts/grenze-gotisch.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/build/main.css">
+    <script src="/build/require.js" data-main="/js/main" defer></script>
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <p class="notice">
+        Unofficial concept by <a href="https://jamescooks.dev">James Cooks</a>. Not affiliated with Grinding Gear Games.
+    </p>
+    <header class="masthead">
+        <a class="masthead__name" href="/">Grinding Gear Games</a>
+        <nav aria-label="Main">
+            <a href="/#games">Games</a>
+            <a href="/#studio">Studio</a>
+            <a href="/#careers">Careers</a>
+        </nav>
+    </header>
+    <main id="main"><?= $this->content ?></main>
+    <footer class="footer">
+        <p class="footer__line">Henderson, Auckland, New Zealand</p>
+        <nav aria-label="Official sites">
+            <a href="https://www.grindinggear.com/?page=contact">Contact the studio</a>
+            <a href="https://www.pathofexile.com/">Path of Exile</a>
+            <a href="https://pathofexile2.com/">Path of Exile 2</a>
+        </nav>
+        <p class="footer__small">
+            This is a job application project by <a href="https://jamescooks.dev">James Cooks</a>, built with help from
+            Claude Code. Grinding Gear Games and Path of Exile are trademarks of their owner. The visuals here are
+            original and use no studio artwork.
+        </p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,10 @@
+/vendor/
+/node_modules/
+/public/build/
+/data/cache/*
+!/data/cache/.gitkeep
+/data/DoctrineORMModule/
+/.phpunit.cache/
+/config/autoload/*.local.php
+.env
+.git

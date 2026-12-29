@@ -1,0 +1,285 @@
+@use 'tokens' as *;
+
+$error: #8c2413;
+
+.admin {
+  background: $daylight;
+  color: $ink;
+
+  :focus-visible {
+    outline-color: $ink;
+  }
+
+  main {
+    display: grid;
+    gap: 2.5rem;
+    max-width: 68rem;
+    margin: 0 auto;
+    padding: clamp(2rem, 5vw, 4rem) $gutter 6rem;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    overflow-wrap: anywhere;
+  }
+
+  h2 {
+    font: 600 1.75rem/1.2 $text;
+  }
+
+  // The site's pale gold button would get lost on this background.
+  .button {
+    border: 0;
+    background: $ink;
+    color: $bone;
+    font: 600 1.25rem/1.5 $text;
+    cursor: pointer;
+
+    &:hover {
+      background: #3a4a4f;
+    }
+  }
+
+  .button--danger {
+    background: $error;
+
+    &:hover {
+      background: #a83420;
+    }
+  }
+}
+
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 2rem;
+  padding: 1rem $gutter;
+  background: $iron;
+  color: $bone;
+
+  :focus-visible {
+    outline-color: $sun;
+  }
+
+  &__name {
+    font: 600 1.75rem/1.2 $display;
+    text-decoration: none;
+  }
+
+  &__account {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    margin-left: auto;
+    color: $mist;
+  }
+}
+
+.text-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $bone;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.message {
+  padding: 0.8rem 1.1rem;
+  background: $ink;
+  color: $bone;
+
+  &--error {
+    background: $error;
+  }
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+
+  h1 {
+    margin-top: 0.5rem;
+  }
+}
+
+.hint,
+.empty,
+.jobs__team,
+.field__hint {
+  color: $ink-soft;
+}
+
+.jobs {
+  margin-top: 1rem;
+  padding: 0;
+  border-top: 2px solid $ink;
+  list-style: none;
+
+  &__item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1.5rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid $daylight-line;
+
+    form {
+      display: flex;
+      gap: 0.4rem;
+    }
+  }
+
+  &__title {
+    flex: 1 1 16rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  &__team {
+    flex: 0 1 8rem;
+  }
+}
+
+.move {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid $ink;
+  background: none;
+  color: $ink;
+  font: 600 1.25rem/1 $text;
+  cursor: pointer;
+
+  &:hover:enabled {
+    background: $ink;
+    color: $bone;
+  }
+
+  &:disabled {
+    border-color: $daylight-line;
+    color: $daylight-line;
+    cursor: default;
+  }
+}
+
+.login {
+  display: grid;
+  gap: 1.5rem;
+  width: min(100%, 26rem);
+  margin: 0 auto;
+
+  form {
+    display: grid;
+    gap: 1.5rem;
+  }
+}
+
+.editor {
+  display: grid;
+  gap: 2rem;
+  justify-items: start;
+
+  > .field,
+  &__pair {
+    width: 100%;
+  }
+
+  &__pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    // Keeps neighbouring boxes level when only one has a hint or an error.
+    align-items: end;
+    gap: 2rem;
+  }
+}
+
+.field {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  > label:not(.choice),
+  legend {
+    padding: 0;
+    font-weight: 600;
+  }
+
+  &__hint {
+    font-size: 1.125rem;
+    line-height: 1.35;
+  }
+
+  &__error {
+    color: $error;
+    font-weight: 600;
+  }
+
+  :is(input:not([type='radio']), textarea) {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid $ink-soft;
+    border-radius: 0;
+    background: #f1f3f1;
+    color: $ink;
+    font: 400 1.25rem/1.45 $text;
+    resize: vertical;
+
+    &[aria-invalid] {
+      border: 2px solid $error;
+    }
+  }
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.3rem 0;
+  cursor: pointer;
+
+  input {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+    accent-color: $ink;
+  }
+}
+
+.danger {
+  padding-top: 1.5rem;
+  border-top: 1px solid $daylight-line;
+
+  summary {
+    width: fit-content;
+    color: $error;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  form {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+}

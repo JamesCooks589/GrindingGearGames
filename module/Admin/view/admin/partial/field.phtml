@@ -1,0 +1,30 @@
+<?php
+/**
+ * One label, input, hint and error, tied together for screen readers.
+ *
+ * @var \Laminas\View\Renderer\PhpRenderer $this
+ * @var \Laminas\Form\ElementInterface $element
+ */
+$id     = $element->getAttribute('id');
+$hint   = $element->getOption('hint');
+$errors = $element->getMessages();
+$notes  = array_filter([$hint ? "$id-hint" : null, $errors ? "$id-error" : null]);
+
+if ($notes !== []) {
+    $element->setAttribute('aria-describedby', implode(' ', $notes));
+}
+if ($errors) {
+    $element->setAttribute('aria-invalid', 'true');
+}
+?>
+<div class="field">
+    <label for="<?= $id ?>"><?= $this->escapeHtml($element->getLabel()) ?></label>
+    <?php if ($hint): ?>
+        <p class="field__hint" id="<?= $id ?>-hint"><?= $this->escapeHtml($hint) ?></p>
+    <?php endif ?>
+    <?php if ($errors): ?>
+        <p class="field__error" id="<?= $id ?>-error"><?= $this->escapeHtml(implode(' ', $errors)) ?></p>
+    <?php endif ?>
+    <?= $this->formElement($element) ?>
+
+</div>

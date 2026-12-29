@@ -13,9 +13,12 @@ return [
         'Laminas\InputFilter',
         'Laminas\Filter',
         'Laminas\Paginator',
+        'Laminas\Session',
+        'Laminas\Mvc\Plugin\FlashMessenger',
         'DoctrineModule',
         'DoctrineORMModule',
         'Application',
+        'Admin',
     ],
     'module_listener_options' => [
         'module_paths'      => ['./module', './vendor'],

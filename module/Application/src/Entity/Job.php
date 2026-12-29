@@ -85,6 +85,34 @@ class Job
         return $this->status === JobStatus::Open;
     }
 
+    /**
+     * @param list<string> $requirements
+     * @param list<string> $bonuses
+     */
+    public function update(
+        string $title,
+        string $team,
+        string $summary,
+        array $requirements,
+        array $bonuses,
+    ): void {
+        $this->title        = $title;
+        $this->team         = $team;
+        $this->summary      = $summary;
+        $this->requirements = $requirements;
+        $this->bonuses      = $bonuses;
+    }
+
+    public function setPosition(int $position): void
+    {
+        $this->position = $position;
+    }
+
+    public function open(): void
+    {
+        $this->status = JobStatus::Open;
+    }
+
     public function close(): void
     {
         $this->status = JobStatus::Closed;

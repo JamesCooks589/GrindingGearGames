@@ -1,0 +1,58 @@
+<?php
+/**
+ * @var \Laminas\View\Renderer\PhpRenderer $this
+ * @var list<\Application\Entity\Job> $open
+ * @var list<\Application\Entity\Job> $closed
+ * @var \Admin\Form\CsrfForm $csrf
+ */
+$this->headTitle('Roles');
+$token = $this->formHidden($csrf->get('csrf'));
+$last  = count($open) - 1;
+?>
+<header class="heading">
+    <h1>Roles</h1>
+    <a class="button" href="<?= $this->url('admin/add') ?>">Add role</a>
+</header>
+
+<section>
+    <h2>Open</h2>
+    <?php if ($open === []): ?>
+        <p class="empty">No open roles. The site says there are none right now.</p>
+    <?php else: ?>
+        <p class="hint">They appear on the site in this order.</p>
+        <ul class="jobs">
+            <?php foreach ($open as $i => $job): ?>
+                <?php $title = $this->escapeHtml($job->getTitle()) ?>
+                <li class="jobs__item">
+                    <a class="jobs__title" href="<?= $this->url('admin/edit', ['id' => $job->getId()]) ?>"><?= $title ?></a>
+                    <span class="jobs__team"><?= $this->escapeHtml($job->getTeam()) ?></span>
+                    <a href="<?= $this->url('job', ['slug' => $job->getSlug()]) ?>">View<span class="unseen"> <?= $title ?></span></a>
+                    <form method="post" action="<?= $this->url('admin/move', ['id' => $job->getId()]) ?>">
+                        <?= $token ?>
+                        <button class="move" name="direction" value="up"<?= $i === 0 ? ' disabled' : '' ?>>
+                            <span aria-hidden="true">↑</span><span class="unseen">Move <?= $title ?> up</span>
+                        </button>
+                        <button class="move" name="direction" value="down"<?= $i === $last ? ' disabled' : '' ?>>
+                            <span aria-hidden="true">↓</span><span class="unseen">Move <?= $title ?> down</span>
+                        </button>
+                    </form>
+                </li>
+            <?php endforeach ?>
+        </ul>
+    <?php endif ?>
+</section>
+
+<?php if ($closed !== []): ?>
+    <section>
+        <h2>Closed</h2>
+        <p class="hint">Hidden from the site. Select one to edit, reopen or delete it.</p>
+        <ul class="jobs">
+            <?php foreach ($closed as $job): ?>
+                <li class="jobs__item">
+                    <a class="jobs__title" href="<?= $this->url('admin/edit', ['id' => $job->getId()]) ?>"><?= $this->escapeHtml($job->getTitle()) ?></a>
+                    <span class="jobs__team"><?= $this->escapeHtml($job->getTeam()) ?></span>
+                </li>
+            <?php endforeach ?>
+        </ul>
+    </section>
+<?php endif ?>

@@ -14,7 +14,11 @@ COPY module module
 RUN composer dump-autoload --no-dev --optimize --ignore-platform-reqs
 
 FROM php:8.3-fpm AS app
-RUN docker-php-ext-install pdo_mysql opcache
+RUN apt-get update && apt-get install -y --no-install-recommends libicu-dev \
+    && docker-php-ext-install intl pdo_mysql opcache \
+    && pecl install redis-6.2.0 \
+    && docker-php-ext-enable redis
+COPY docker/php.ini /usr/local/etc/php/conf.d/app.ini
 WORKDIR /app
 COPY . .
 COPY --from=vendor /build/vendor vendor

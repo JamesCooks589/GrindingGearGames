@@ -9,6 +9,7 @@ services:
     build: { context: ., target: app }
     environment:
       DB_HOST: db
+      REDIS_HOST: redis
       APP_DEBUG: "1"
     # PHP and template edits show up on refresh, with no rebuild.
     volumes:
@@ -16,6 +17,7 @@ services:
       - ./config:/app/config:ro
     depends_on:
       db: { condition: service_healthy }
+      redis: { condition: service_healthy }
 
   # Only runs when asked for: docker compose run --rm test
   test:
@@ -24,6 +26,15 @@ services:
     volumes:
       - ./module:/app/module:ro
       - ./config:/app/config:ro
+
+  # Holds admin sessions and counts login attempts. Losing it only logs people out.
+  redis:
+    image: redis:8-alpine
+    command: redis-server --save "" --appendonly no
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      retries: 20
 
   db:
     image: mysql:8.4

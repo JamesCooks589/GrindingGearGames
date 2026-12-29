@@ -2,6 +2,7 @@
 <phpunit bootstrap="vendor/autoload.php" colors="true" cacheDirectory=".phpunit.cache">
     <testsuites>
         <testsuite name="Application"><directory>module/Application/test</directory></testsuite>
+        <testsuite name="Admin"><directory>module/Admin/test</directory></testsuite>
     </testsuites>
-    <source><include><directory>module/Application/src</directory></include></source>
+    <source><include><directory>module/Application/src</directory><directory>module/Admin/src</directory></include></source>
 </phpunit>

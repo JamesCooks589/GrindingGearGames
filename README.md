@@ -16,12 +16,20 @@ docker compose up --build
 
 Then open <http://localhost:8080>. The first start creates the database and adds the sample roles.
 
+To use the admin area at <http://localhost:8080/admin>, create a login. This asks for a password, and running it again
+for the same email resets the password:
+
+```
+docker compose exec app php vendor/bin/laminas app:create-admin you@example.com
+```
+
 ## What it uses
 
 | Part | Choice |
 | --- | --- |
 | Back end | PHP 8.3, Laminas MVC, Doctrine ORM and Migrations |
 | Database | MySQL 8.4 |
+| Sessions and login limits | Redis 8 |
 | Front end | SASS, and plain JavaScript modules loaded by RequireJS |
 | Server | Nginx and PHP-FPM |
 | Tests | PHPUnit for the app, Node's test runner for the gear maths |
@@ -35,6 +43,20 @@ Then open <http://localhost:8080>. The first start creates the database and adds
 4. Doctrine turns the database rows into `Job` objects. The attributes in `Entity/Job.php` say which property
    goes in which column.
 5. The template in `view/application/index/index.phtml` prints them, inside `view/layout/layout.phtml`.
+
+## The admin area
+
+Admins can add, edit, reorder, close and delete roles. It lives in its own Laminas module, `module/Admin`.
+
+- **Every admin route is protected by default.** `Auth/Guard.php` runs after routing and only lets the login page through,
+  so a new route can't be left open by accident.
+- **Logins are limited** to ten attempts per address every fifteen minutes, counted in Redis. A wrong email and a wrong
+  password get the same answer.
+- **Every change needs a form token**, so another site can't submit a form on an admin's behalf.
+- **A role's address never changes** when its title is edited, so shared links keep working.
+- **Only closed roles can be deleted**, so nothing disappears from the site in one step.
+
+Outside local development, leave `APP_DEBUG` unset. That hides error details and makes the login cookie HTTPS only.
 
 ## The gears
 
@@ -65,4 +87,4 @@ docker compose exec app php vendor/bin/doctrine-module orm:validate-schema
 
 ## Not built yet
 
-Filtering for the roles, the application form, the admin area, the JSON API and Redis caching.
+Filtering for the roles, the application form and the JSON API.

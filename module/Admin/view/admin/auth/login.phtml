@@ -1,0 +1,22 @@
+<?php
+/**
+ * @var \Laminas\View\Renderer\PhpRenderer $this
+ * @var \Admin\Form\LoginForm $form
+ * @var string|null $error
+ */
+$this->headTitle('Log in');
+$error ??= implode(' ', $form->get('csrf')->getMessages()) ?: null;
+?>
+<section class="login">
+    <h1>Log in</h1>
+    <p>This is the demo’s own login. Don’t use a password from any real account.</p>
+    <?php if ($error !== null): ?>
+        <p class="message message--error" role="alert"><?= $this->escapeHtml($error) ?></p>
+    <?php endif ?>
+    <form method="post" action="<?= $this->url('admin/login') ?>" novalidate>
+        <?= $this->formHidden($form->get('csrf')) ?>
+        <?= $this->partial('admin/partial/field', ['element' => $form->get('email')]) ?>
+        <?= $this->partial('admin/partial/field', ['element' => $form->get('password')]) ?>
+        <button class="button">Log in</button>
+    </form>
+</section>

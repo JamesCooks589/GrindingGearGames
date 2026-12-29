@@ -1,0 +1,49 @@
+<?php
+/**
+ * @var \Laminas\View\Renderer\PhpRenderer $this
+ * @var \Admin\Entity\AdminUser|null $admin
+ */
+$this->headTitle('Studio admin')->setSeparator(' · ');
+$messages = $this->flashMessenger()->getPluginFlashMessenger();
+?>
+<?= $this->doctype() ?>
+
+<html lang="en-NZ">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#11181a">
+    <?= $this->headTitle() ?>
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/build/main.css">
+    <link rel="stylesheet" href="/build/admin.css">
+</head>
+<body class="admin">
+    <a class="skip" href="#main">Skip to content</a>
+    <p class="notice">
+        Unofficial concept by <a href="https://jamescooks.dev">James Cooks</a>. Not affiliated with Grinding Gear Games.
+    </p>
+    <header class="bar">
+        <a class="bar__name" href="<?= $this->url('admin') ?>">Studio admin</a>
+        <a href="<?= $this->url('home') ?>">View site</a>
+        <?php if ($this->admin !== null): ?>
+            <form class="bar__account" method="post" action="<?= $this->url('admin/logout') ?>">
+                <span><?= $this->escapeHtml($this->admin->getEmail()) ?></span>
+                <?= $this->formHidden((new \Admin\Form\CsrfForm())->get('csrf')) ?>
+                <button class="text-button">Log out</button>
+            </form>
+        <?php endif ?>
+    </header>
+    <main id="main">
+        <?php foreach ($messages->getSuccessMessages() as $message): ?>
+            <p class="message" role="status"><?= $this->escapeHtml($message) ?></p>
+        <?php endforeach ?>
+        <?php foreach ($messages->getErrorMessages() as $message): ?>
+            <p class="message message--error" role="alert"><?= $this->escapeHtml($message) ?></p>
+        <?php endforeach ?>
+        <?= $this->content ?>
+    </main>
+</body>
+</html>

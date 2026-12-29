@@ -2,8 +2,8 @@
   "name": "grinding-gear-games-concept",
   "private": true,
   "scripts": {
-    "build": "node tools/copy-assets.js && sass --no-source-map --style=compressed styles/main.scss public/build/main.css",
-    "watch": "node tools/copy-assets.js && sass --watch styles/main.scss public/build/main.css",
+    "build": "node tools/copy-assets.js && sass --no-source-map --style=compressed styles/main.scss:public/build/main.css styles/admin.scss:public/build/admin.css",
+    "watch": "node tools/copy-assets.js && sass --watch styles/main.scss:public/build/main.css styles/admin.scss:public/build/admin.css",
     "test": "node --test test/js/*.test.js"
   },
   "devDependencies": {

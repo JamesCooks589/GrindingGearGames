@@ -12,7 +12,7 @@ use Laminas\Test\PHPUnit\Controller\AbstractHttpControllerTestCase;
 /** Runs the whole app against an empty in-memory database. */
 abstract class AppTestCase extends AbstractHttpControllerTestCase
 {
-    private EntityManager $entityManager;
+    protected EntityManager $entityManager;
 
     protected function setUp(): void
     {
@@ -32,10 +32,10 @@ abstract class AppTestCase extends AbstractHttpControllerTestCase
         return new Job($slug, $title, 'Web', 'A summary.', ['A requirement'], [], $position);
     }
 
-    protected function save(Job ...$jobs): void
+    protected function save(object ...$entities): void
     {
-        foreach ($jobs as $job) {
-            $this->entityManager->persist($job);
+        foreach ($entities as $entity) {
+            $this->entityManager->persist($entity);
         }
         $this->entityManager->flush();
         $this->entityManager->clear();

@@ -1,0 +1,68 @@
+<?php
+/**
+ * @var \Laminas\View\Renderer\PhpRenderer $this
+ * @var \Admin\Form\JobForm $form
+ * @var \Application\Entity\Job|null $job null when adding a new role
+ * @var list<string> $teams
+ */
+$heading = $job === null ? 'Add role' : 'Edit ' . $job->getTitle();
+$status  = $form->get('status');
+$this->headTitle($heading);
+?>
+<header class="heading">
+    <div>
+        <a href="<?= $this->url('admin') ?>">All roles</a>
+        <h1><?= $this->escapeHtml($heading) ?></h1>
+    </div>
+    <?php if ($job?->isOpen()): ?>
+        <a href="<?= $this->url('job', ['slug' => $job->getSlug()]) ?>">View on site</a>
+    <?php endif ?>
+</header>
+
+<?php if ($form->getMessages() !== []): ?>
+    <p class="message message--error" role="alert">
+        <?= $this->escapeHtml(implode(' ', $form->get('csrf')->getMessages()) ?: 'Not saved yet. Fix the fields marked below.') ?>
+    </p>
+<?php endif ?>
+
+<form class="editor" method="post" novalidate>
+    <?= $this->formHidden($form->get('csrf')) ?>
+    <div class="editor__pair">
+        <?= $this->partial('admin/partial/field', ['element' => $form->get('title')]) ?>
+        <?= $this->partial('admin/partial/field', ['element' => $form->get('team')]) ?>
+    </div>
+    <datalist id="teams">
+        <?php foreach ($teams as $team): ?>
+            <option value="<?= $this->escapeHtmlAttr($team) ?>"></option>
+        <?php endforeach ?>
+    </datalist>
+    <?= $this->partial('admin/partial/field', ['element' => $form->get('summary')]) ?>
+    <div class="editor__pair">
+        <?= $this->partial('admin/partial/field', ['element' => $form->get('requirements')]) ?>
+        <?= $this->partial('admin/partial/field', ['element' => $form->get('bonuses')]) ?>
+    </div>
+    <fieldset class="field">
+        <legend><?= $this->escapeHtml($status->getLabel()) ?></legend>
+        <?php if ($status->getMessages()): ?>
+            <p class="field__error">Choose a status.</p>
+        <?php endif ?>
+        <?php foreach ($status->getValueOptions() as $value => $label): ?>
+            <label class="choice">
+                <input type="radio" name="status" value="<?= $value ?>"<?= $status->getValue() === $value ? ' checked' : '' ?>>
+                <?= $this->escapeHtml($label) ?>
+            </label>
+        <?php endforeach ?>
+    </fieldset>
+    <button class="button">Save role</button>
+</form>
+
+<?php if ($job !== null && ! $job->isOpen()): ?>
+    <details class="danger">
+        <summary>Delete this role</summary>
+        <form method="post" action="<?= $this->url('admin/delete', ['id' => $job->getId()]) ?>">
+            <?= $this->formHidden($form->get('csrf')) ?>
+            <p>This removes the role for good. To keep it for later, leave it closed instead.</p>
+            <button class="button button--danger">Delete for good</button>
+        </form>
+    </details>
+<?php endif ?>

@@ -23,6 +23,15 @@ USER www-data
 ENTRYPOINT ["sh", "docker/entrypoint.sh"]
 CMD ["php-fpm"]
 
+# Same app, plus the development packages, for running the tests.
+FROM vendor AS vendor-dev
+RUN composer install --no-scripts --ignore-platform-reqs
+
+FROM app AS test
+COPY --from=vendor-dev /build/vendor vendor
+ENTRYPOINT []
+CMD ["php", "vendor/bin/phpunit", "--do-not-cache-result"]
+
 FROM nginx:1.28-alpine AS web
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 COPY public /app/public

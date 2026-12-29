@@ -6,12 +6,14 @@ namespace Application;
 
 use Application\Command\SeedJobsCommand;
 use Application\Controller\IndexController;
+use Application\Controller\JobController;
 use Application\Entity\Job;
 use Application\Repository\JobRepository;
 use Application\View\PassiveWeb;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\Mapping\Driver\AttributeDriver;
 use Laminas\Router\Http\Literal;
+use Laminas\Router\Http\Segment;
 use Psr\Container\ContainerInterface;
 
 return [
@@ -24,11 +26,22 @@ return [
                     'defaults' => ['controller' => IndexController::class, 'action' => 'index'],
                 ],
             ],
+            'job' => [
+                'type'    => Segment::class,
+                'options' => [
+                    'route'       => '/careers/:slug',
+                    'constraints' => ['slug' => '[a-z0-9-]+'],
+                    'defaults'    => ['controller' => JobController::class, 'action' => 'view'],
+                ],
+            ],
         ],
     ],
     'controllers' => [
         'factories' => [
             IndexController::class => static fn (ContainerInterface $c) => new IndexController(
+                $c->get(JobRepository::class),
+            ),
+            JobController::class => static fn (ContainerInterface $c) => new JobController(
                 $c->get(JobRepository::class),
             ),
         ],

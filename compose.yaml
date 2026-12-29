@@ -17,6 +17,14 @@ services:
     depends_on:
       db: { condition: service_healthy }
 
+  # Only runs when asked for: docker compose run --rm test
+  test:
+    build: { context: ., target: test }
+    profiles: [test]
+    volumes:
+      - ./module:/app/module:ro
+      - ./config:/app/config:ro
+
   db:
     image: mysql:8.4
     environment:

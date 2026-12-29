@@ -1,0 +1,41 @@
+<?php
+/**
+ * @var \Laminas\View\Renderer\PhpRenderer $this
+ * @var \Application\Entity\Job $job
+ */
+$this->headTitle($job->getTitle());
+?>
+<article class="job">
+    <header class="job__header">
+        <a href="<?= $this->url('home', [], ['fragment' => 'careers']) ?>">All open roles</a>
+        <h1 class="job__title"><?= $this->escapeHtml($job->getTitle()) ?></h1>
+        <p class="job__summary"><?= $this->escapeHtml($job->getSummary()) ?></p>
+    </header>
+
+    <div class="job__details daylight">
+        <section>
+            <h2>What you’ll need</h2>
+            <ul class="job__needs">
+                <?php foreach ($job->getRequirements() as $requirement): ?>
+                    <li><?= $this->escapeHtml($requirement) ?></li>
+                <?php endforeach ?>
+            </ul>
+        </section>
+
+        <?php if ($job->getBonuses() !== []): ?>
+            <section class="job__bonuses">
+                <h2>Nice to have</h2>
+                <ul>
+                    <?php foreach ($job->getBonuses() as $bonus): ?>
+                        <li><?= $this->escapeHtml($bonus) ?></li>
+                    <?php endforeach ?>
+                </ul>
+            </section>
+        <?php endif ?>
+
+        <p class="job__official">
+            This is a sample listing. To apply, use the
+            <a href="https://www.grindinggear.com/?page=careers">official careers page</a>.
+        </p>
+    </div>
+</article>

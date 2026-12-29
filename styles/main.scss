@@ -341,6 +341,13 @@ a {
     color: $ink-soft;
   }
 
+  &__view-text {
+    // Without this the grid stretches the clickable area across the whole row.
+    justify-self: start;
+    margin-top: 0.75rem;
+    font-weight: 600;
+  }
+
   &__body {
     display: grid;
     gap: 0.6rem;
@@ -360,6 +367,64 @@ a {
     li + li {
       margin-top: 0.3rem;
     }
+  }
+}
+
+.job {
+  &__header {
+    display: grid;
+    justify-items: start;
+    gap: 1.25rem;
+    padding: clamp(9rem, 16vw, 13rem) $gutter clamp(3rem, 6vw, 5rem);
+    background: radial-gradient(circle at 85% 0%, #3b4a4f, $iron 65%);
+  }
+
+  &__title {
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    line-height: 0.9;
+  }
+
+  &__summary {
+    max-width: 34rem;
+    font-size: 1.5rem;
+    line-height: 1.35;
+  }
+
+  &__details {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    align-items: start;
+    gap: 3rem clamp(2rem, 6vw, 6rem);
+
+    h2 {
+      margin-bottom: 1.25rem;
+      font-size: clamp(2rem, 3.5vw, 2.75rem);
+    }
+
+    ul {
+      padding: 0;
+      list-style: none;
+    }
+  }
+
+  &__needs {
+    border-top: 2px solid $ink;
+    font-size: 1.375rem;
+    line-height: 1.4;
+
+    li {
+      padding: 1rem 0;
+      border-bottom: 1px solid $daylight-line;
+    }
+  }
+
+  &__bonuses li + li {
+    margin-top: 0.4rem;
+  }
+
+  &__official {
+    grid-column: 1 / -1;
+    color: $ink-soft;
   }
 }
 
@@ -406,7 +471,8 @@ a {
 
 @media (max-width: $wide) {
   .studio,
-  .roles {
+  .roles,
+  .job__details {
     grid-template-columns: minmax(0, 1fr);
   }
 

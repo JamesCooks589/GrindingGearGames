@@ -5,28 +5,9 @@ declare(strict_types=1);
 namespace ApplicationTest;
 
 use Application\Controller\IndexController;
-use Application\Entity\Job;
-use Doctrine\ORM\EntityManager;
-use Doctrine\ORM\Tools\SchemaTool;
-use Laminas\Test\PHPUnit\Controller\AbstractHttpControllerTestCase;
 
-final class HomePageTest extends AbstractHttpControllerTestCase
+final class HomePageTest extends AppTestCase
 {
-    private EntityManager $entityManager;
-
-    protected function setUp(): void
-    {
-        $config = require __DIR__ . '/../../../config/application.config.php';
-        $config['module_listener_options']['config_glob_paths'][] = __DIR__ . '/config/*.php';
-        $this->setApplicationConfig($config);
-        parent::setUp();
-
-        $this->entityManager = $this->getApplicationServiceLocator()->get(EntityManager::class);
-        (new SchemaTool($this->entityManager))->createSchema(
-            $this->entityManager->getMetadataFactory()->getAllMetadata(),
-        );
-    }
-
     public function testListsOpenRolesInOrder(): void
     {
         $this->save(self::job('second', 'Second role', 2), self::job('first', 'First role', 1));
@@ -37,6 +18,16 @@ final class HomePageTest extends AbstractHttpControllerTestCase
         $this->assertControllerName(IndexController::class);
         $this->assertQueryCount('.role', 2);
         $this->assertQueryContentContains('.role:first-child .role__title', 'First role');
+    }
+
+    public function testLinksEachRoleToItsPage(): void
+    {
+        $this->save(self::job('first', 'First role', 1), self::job('second', 'Second role', 2));
+
+        $this->dispatch('/');
+
+        $this->assertQuery('#first a[href="/careers/first"]');
+        $this->assertQuery('#second a[href="/careers/second"]');
     }
 
     public function testHidesClosedRoles(): void
@@ -73,19 +64,5 @@ final class HomePageTest extends AbstractHttpControllerTestCase
         $this->dispatch('/nope');
 
         $this->assertResponseStatusCode(404);
-    }
-
-    private static function job(string $slug, string $title, int $position = 0): Job
-    {
-        return new Job($slug, $title, 'Web', 'A summary.', ['A requirement'], [], $position);
-    }
-
-    private function save(Job ...$jobs): void
-    {
-        foreach ($jobs as $job) {
-            $this->entityManager->persist($job);
-        }
-        $this->entityManager->flush();
-        $this->entityManager->clear();
     }
 }

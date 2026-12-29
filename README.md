@@ -50,12 +50,11 @@ The gears in the header are drawn live in a WebGL shader.
 PHP and template edits show up when you refresh. After changing styles or JavaScript, run
 `docker compose up --build` again.
 
-To run the tests outside Docker, you need PHP 8.3 with SQLite, Composer and Node 22:
+To run the tests (the second line needs Node 22):
 
 ```
-composer install && npm install
-vendor/bin/phpunit
-npm test
+docker compose run --rm test
+npm install && npm test
 ```
 
 After changing an entity, add a migration in `data/migrations`, rebuild, and check that the two agree:
@@ -66,4 +65,4 @@ docker compose exec app php vendor/bin/doctrine-module orm:validate-schema
 
 ## Not built yet
 
-Individual job pages, the application form, the admin area, the JSON API and Redis caching.
+Filtering for the roles, the application form, the admin area, the JSON API and Redis caching.

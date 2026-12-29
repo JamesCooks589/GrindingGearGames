@@ -76,6 +76,7 @@
                                 <h3>Nice to have</h3>
                                 <p><?= $this->escapeHtml(implode(', ', $job->getBonuses())) ?></p>
                             <?php endif ?>
+                            <a href="<?= $this->url('job', ['slug' => $job->getSlug()]) ?>" class="role__view-text">View the <?= $this->escapeHtml($job->getTitle()) ?> role</a>
                         </div>
                     </details>
                 <?php endforeach ?>
